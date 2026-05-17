@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: multimodal-logistics-etl
+    env: node
+    plan: free
+    buildCommand: node scripts/generate-samples.js
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: AI_PROVIDER
+        value: qwen
+      - key: QWEN_MODEL
+        value: qwen-doc-turbo
+      - key: QWEN_BASE_URL
+        value: https://dashscope.aliyuncs.com/compatible-mode/v1
+      - key: DASHSCOPE_API_KEY
+        sync: false

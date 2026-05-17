@@ -1,0 +1,15 @@
+{
+  "name": "multimodal-logistics-etl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multimodal logistics PDF extraction demo with OpenAI-backed structured ETL.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "generate:samples": "node scripts/generate-samples.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

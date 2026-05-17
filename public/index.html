@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multimodal Logistics ETL</title>
+    <link rel="stylesheet" href="/styles.css?v=4" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">ML</div>
+          <div>
+            <h1>Multimodal Logistics ETL</h1>
+            <p>PDF to structured shipment data</p>
+          </div>
+        </div>
+
+        <section class="panel upload-panel">
+          <div class="panel-header">
+            <h2>Documents</h2>
+            <span id="apiStatus" class="status-pill">Checking API</span>
+          </div>
+          <div id="sidebarStatus" class="run-status sidebar-run-status">
+            Ready for PDF extraction.
+          </div>
+          <label class="drop-zone" for="fileInput">
+            <span class="drop-icon">+</span>
+            <strong>Upload logistics PDFs</strong>
+            <small>English, text-based PDFs work best. Batch upload is supported.</small>
+          </label>
+          <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple />
+          <div id="fileList" class="file-list"></div>
+          <div class="mode-row">
+            <label class="switch">
+              <input id="demoMode" type="checkbox" />
+              <span></span>
+            </label>
+            <div>
+              <strong>Use demo extraction</strong>
+              <small>Skip the API and use built-in sample results.</small>
+            </div>
+          </div>
+          <button id="extractBtn" class="primary-btn" type="button">Extract uploaded PDFs</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Synthetic Samples</h2>
+          </div>
+          <div id="sampleList" class="sample-list"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Schema-driven multimodal extraction</p>
+            <h2>Normalize inconsistent supplier PDFs into an auditable shipment table.</h2>
+          </div>
+          <div class="actions">
+            <button id="exportCsvBtn" class="secondary-btn" type="button">Export CSV</button>
+            <button id="exportJsonBtn" class="secondary-btn" type="button">Export JSON</button>
+          </div>
+        </header>
+        <section id="runStatus" class="run-status">
+          Ready. Upload PDFs or choose a sample document.
+        </section>
+        <section id="exportStatus" class="export-status hidden"></section>
+
+        <section class="content-grid">
+          <div class="table-panel">
+            <div class="panel-header">
+              <h2>Normalized Shipment Table</h2>
+              <span id="resultMode" class="status-pill muted">No run yet</span>
+            </div>
+            <div class="table-wrap">
+              <table id="resultTable">
+                <thead>
+                  <tr>
+                    <th>Document</th>
+                    <th>Supplier</th>
+                    <th>PO</th>
+                    <th>Invoice</th>
+                    <th>Tracking</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Ship Date</th>
+                    <th>Delivery Date</th>
+                    <th>Packages</th>
+                    <th>Weight</th>
+                    <th>Volume</th>
+                  </tr>
+                </thead>
+                <tbody id="resultBody">
+                  <tr>
+                    <td colspan="12" class="empty-state">Upload PDFs or load a sample document to start.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="detail-panel">
+            <div class="panel-header">
+              <h2>Field Evidence</h2>
+            </div>
+            <div id="evidencePanel" class="evidence-panel">
+              <p>Select a field in the table to inspect model evidence, confidence, and validation context.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="metrics" aria-label="Extraction summary">
+          <div>
+            <span id="docCount">0</span>
+            <small>Documents</small>
+          </div>
+          <div>
+            <span id="fieldCount">0</span>
+            <small>Fields extracted</small>
+          </div>
+          <div>
+            <span id="warningCount">0</span>
+            <small>Validation findings</small>
+          </div>
+          <div>
+            <span id="avgConfidence">--</span>
+            <small>Avg. confidence</small>
+          </div>
+        </section>
+
+        <section class="review-grid">
+          <div class="pdf-panel">
+            <div class="panel-header">
+              <h2>PDF Preview</h2>
+              <div class="preview-actions">
+                <a id="openPdfLink" class="preview-link disabled" aria-disabled="true">Open PDF</a>
+                <span id="previewName" class="status-pill muted">No document selected</span>
+              </div>
+            </div>
+            <div id="previewEmpty" class="preview-empty">
+              <strong>No PDF loaded yet.</strong>
+              <span>Choose a synthetic sample or upload a PDF. The selected document will appear here immediately.</span>
+            </div>
+            <div id="pdfCanvasWrap" class="pdf-canvas-wrap hidden">
+              <canvas id="pdfCanvas"></canvas>
+            </div>
+            <div id="previewMessage" class="preview-message hidden"></div>
+            <iframe id="pdfPreview" class="hidden" title="PDF preview"></iframe>
+          </div>
+
+          <div class="validation-panel">
+            <div class="panel-header">
+              <h2>Validation Queue</h2>
+            </div>
+            <div id="validationList" class="validation-list">
+              <p class="empty-state">No validation findings yet.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="sampleButtonTemplate">
+      <button class="sample-button" type="button">
+        <span></span>
+        <small></small>
+      </button>
+    </template>
+
+    <script src="/app.js?v=11" type="module"></script>
+  </body>
+</html>
